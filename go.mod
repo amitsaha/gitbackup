@@ -9,10 +9,10 @@ require (
 	github.com/ktrysmt/go-bitbucket v0.9.95
 	github.com/migueleliasweb/go-github-mock v0.0.22
 	github.com/mitchellh/go-homedir v1.1.0
-	github.com/spf13/afero v1.14.0
+	github.com/spf13/afero v1.16.1
 	github.com/xanzy/go-gitlab v0.115.0
 	golang.org/x/oauth2 v0.38.0
-	golang.org/x/text v0.37.0 // indirect
+	golang.org/x/text v0.42.0 // indirect
 )
 
 require (
