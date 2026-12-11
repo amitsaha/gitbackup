@@ -387,7 +387,7 @@ $ GITHUB_TOKEN=secret$token gitbackup -service github -github.namespaceWhitelist
 
 #### Backing up your GitLab repositories
 
-To backup all projects you either own or are a member of which have their [visibility](https://docs.gitlab.com/ce/api/projects.html#project-visibility-level) set to
+To backup all projects you either own or are a member of which have their [visibility](https://docs.gitlab.com/api/projects/#project-visibility-level) set to
 "internal" on ``https://gitlab.com`` to the default backup directory (``$HOME/.gitbackup/``):
 
 ```lang=bash
