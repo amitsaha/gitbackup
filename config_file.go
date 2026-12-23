@@ -154,7 +154,9 @@ func loadConfigFile(configPath string) (*fileConfig, error) {
 		return nil, fmt.Errorf("error reading %s: %v", path, err)
 	}
 
-	var cfg fileConfig
+	// Start from the defaults so keys missing from the file keep the same
+	// values as the CLI flags.
+	cfg := defaultFileConfig()
 	err = yaml.Unmarshal(data, &cfg)
 	if err != nil {
 		return nil, fmt.Errorf("error parsing %s: %v", path, err)
