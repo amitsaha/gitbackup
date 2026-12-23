@@ -232,3 +232,49 @@ func TestHandleValidateConfigInvalidRepoType(t *testing.T) {
 		t.Fatal("Expected validation error for invalid repo_type")
 	}
 }
+
+// A config file that only sets some keys must fall back to the same defaults
+// as the CLI flags for the keys it leaves out.
+func TestPartialConfigFileUsesDefaults(t *testing.T) {
+	tmpDir := t.TempDir()
+	configPath := filepath.Join(tmpDir, defaultConfigFile)
+
+	content := fmt.Sprintf("service: github\nbackup_dir: %q\nignore_fork: true\n", tmpDir)
+	if err := os.WriteFile(configPath, []byte(content), 0644); err != nil {
+		t.Fatal(err)
+	}
+
+	c, err := buildTestConfig([]string{"-config", configPath})
+	if err != nil {
+		t.Fatalf("Expected no error, got: %v", err)
+	}
+
+	if c.githubRepoType != "all" {
+		t.Errorf("Expected github repo type 'all', got: %q", c.githubRepoType)
+	}
+	if c.gitlabProjectVisibility != "internal" {
+		t.Errorf("Expected gitlab project visibility 'internal', got: %q", c.gitlabProjectVisibility)
+	}
+	if c.gitlabProjectMembershipType != "all" {
+		t.Errorf("Expected gitlab project membership 'all', got: %q", c.gitlabProjectMembershipType)
+	}
+	if c.forgejoRepoType != "user" {
+		t.Errorf("Expected forgejo repo type 'user', got: %q", c.forgejoRepoType)
+	}
+	if err := validateConfig(c); err != nil {
+		t.Errorf("Expected a partial config file to validate, got: %v", err)
+	}
+}
+
+func TestHandleValidateConfigPartialFile(t *testing.T) {
+	tmpDir := t.TempDir()
+	configPath := filepath.Join(tmpDir, defaultConfigFile)
+
+	os.WriteFile(configPath, []byte("service: github\n"), 0644)
+	os.Setenv("GITHUB_TOKEN", "testtoken")
+	defer os.Unsetenv("GITHUB_TOKEN")
+
+	if err := handleValidateConfig(configPath); err != nil {
+		t.Fatalf("Expected a config with only service set to be valid, got: %v", err)
+	}
+}
