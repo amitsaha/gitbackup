@@ -168,6 +168,9 @@ func downloadMigrationArchive(archiveURL, archiveFilepath string) error {
 		return fmt.Errorf("error downloading archive:%v", err)
 	}
 	defer resp.Body.Close()
+	if resp.StatusCode != http.StatusOK {
+		return fmt.Errorf("error downloading archive: unexpected status: %s", resp.Status)
+	}
 
 	out, err := os.Create(archiveFilepath)
 	if err != nil {
