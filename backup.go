@@ -66,7 +66,18 @@ func updateExistingRepo(repoDir, repoName string, bare bool) ([]byte, error) {
 	} else {
 		cmd = execCommand(gitCommand, "-C", repoDir, "pull")
 	}
-	return cmd.CombinedOutput()
+	stdoutStderr, err := cmd.CombinedOutput()
+	if err != nil && !bare && isRemoteEmpty(repoDir) {
+		// git pull fails if the remote repository has no commits yet
+		return stdoutStderr, nil
+	}
+	return stdoutStderr, err
+}
+
+// isRemoteEmpty checks if the remote of a local clone has no branches
+func isRemoteEmpty(repoDir string) bool {
+	branches, err := execCommand(gitCommand, "-C", repoDir, "ls-remote", "--heads", "origin").Output()
+	return err == nil && len(branches) == 0
 }
 
 // cloneNewRepo clones a new repository
