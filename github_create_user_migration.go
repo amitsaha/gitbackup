@@ -65,7 +65,7 @@ func handleGithubCreateUserMigration(client interface{}, c *appConfig) {
 		}
 		if c.githubWaitForMigrationComplete {
 			migrationStatePollingDuration := 60 * time.Second
-			downloadGithubOrgMigrationData(
+			err = downloadGithubOrgMigrationData(
 				context.Background(),
 				client,
 				*o.Login,
@@ -73,6 +73,9 @@ func handleGithubCreateUserMigration(client interface{}, c *appConfig) {
 				oMigration.ID,
 				migrationStatePollingDuration,
 			)
+			if err != nil {
+				log.Fatalf("Error querying/downloading migration (%s): %v", *o.Login, err)
+			}
 		}
 	}
 
