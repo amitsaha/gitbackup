@@ -47,6 +47,7 @@ func handleGitRepositoryClone(client any, c *appConfig) error {
 	}
 
 	log.Printf("Backing up %v repositories now..\n", len(repositories))
+	results := make(chan error, len(repositories))
 	for _, repo := range repositories {
 		tokens <- true
 		wg.Add(1)
@@ -55,8 +56,19 @@ func handleGitRepositoryClone(client any, c *appConfig) error {
 			if err != nil {
 				log.Printf("Error backing up %s: %s\n", repo.Name, stdoutStderr)
 			}
+			results <- err
 			<-tokens
 		}(repo)
+	}
+
+	failed := 0
+	for range repositories {
+		if err := <-results; err != nil {
+			failed++
+		}
+	}
+	if failed > 0 {
+		return fmt.Errorf("%d of %d repositories could not be backed up", failed, len(repositories))
 	}
 	return nil
 }
