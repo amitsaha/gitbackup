@@ -1,28 +1,25 @@
 # gitbackup - Backup your GitHub, GitLab, Bitbucket, and Forgejo repositories
 
-Code Quality [![Go Report Card](https://goreportcard.com/badge/github.com/amitsaha/gitbackup)](https://goreportcard.com/report/github.com/amitsaha/gitbackup)
 [![.github/workflows/ci.yml](https://github.com/amitsaha/gitbackup/actions/workflows/ci.yml/badge.svg)](https://github.com/amitsaha/gitbackup/actions/workflows/ci.yml)
 
-# Hosted gitbackup service
+``gitbackup`` is a tool to backup your git repositories from GitHub (including GitHub enterprise),
+GitLab (including custom GitLab installations), Bitbucket, or Forgejo.
 
-You may be interested in [sourcekeeping.com](https://sourcekeeping.com), a hosted git backup service that aims to give back control to you
-over your backups and takes the pain away from managing your own backup schedule. Of course, with the promise of taking the pain
-away, I also ask you to trust me, we will try to minimize how much you have to trust us! 
+``gitbackup`` currently has two operation modes:
 
-It's in early development stages, so, if things work great, and if not, let us (me) know!
+- The first and original operating mode is to create clones of only your git repository. This is supported for GitHub, Gitlab, Bitbucket, and Forgejo.
+- The second operating mode is only available for GitHub where you can create a user migration (including orgs) which you get back as a .tar.gz
+  file containing all the artefacts that GitHub supports via their Migration API.
+  
+_If you are following along my [Linux Journal article](https://www.linuxjournal.com/content/back-github-and-gitlab-repositories-using-golang) (published in 2018), please obtain the version of the 
+source tagged with [lj-0.1](https://github.com/amitsaha/gitbackup/releases/tag/lj-0.1)_.
 
-
-# Commercial Support
-
-As of February 2026, [Common Loop Works Pty Ltd](https://abr.business.gov.au/ABN/View?id=49688912389), a software development, 
-machine learning and cloud advisory company, founded by [Amit Saha](https://au.linkedin.com/in/echorand) supports commercial development and support of `gitbackup`.
-Contact us for any custom on-prem or cloud deployment, new feature requests or expedite any bug fixes.
+See [Commercial Support and hosted service](#commercial-support-and-hosted-service) if you are looking for support deploying gitbackup or using a hosted service.
 
 # User guide
 
 - [gitbackup - Backup your GitHub, GitLab, Bitbucket, and Forgejo repositories](#gitbackup---backup-your-github-gitlab-and-bitbucket-repositories)
-  - [Introduction](#introduction)
-  - [Installing `gitbackup`](#installing-gitbackup)
+    - [Installing `gitbackup`](#installing-gitbackup)
     - [Docker image](#docker-image)
   - [Using `gitbackup`](#using-gitbackup)
     - [GitHub Specific oAuth App Flow](#github-specific-oauth-app-flow)
@@ -43,21 +40,8 @@ Contact us for any custom on-prem or cloud deployment, new feature requests or e
       - [Cloning bare repositories](#cloning-bare-repositories)
       - [GitHub Migrations](#github-migrations)
   - [Building](#building)
+- [Commercial Support and hosted service](#commercial-support-and-hosted-service)
   
-## Introduction
-
-``gitbackup`` is a tool to backup your git repositories from GitHub (including GitHub enterprise),
-GitLab (including custom GitLab installations), Bitbucket, or Forgejo.
-
-``gitbackup`` currently has two operation modes:
-
-- The first and original operating mode is to create clones of only your git repository. This is supported for GitHub, Gitlab, Bitbucket, and Forgejo.
-- The second operating mode is only available for GitHub where you can create a user migration (including orgs) which you get back as a .tar.gz
-  file containing all the artefacts that GitHub supports via their Migration API.
-  
-If you are following along my [Linux Journal article](https://www.linuxjournal.com/content/back-github-and-gitlab-repositories-using-golang) (published in 2017), please obtain the version of the 
-source tagged with [lj-0.1](https://github.com/amitsaha/gitbackup/releases/tag/lj-0.1).
-
 ## Installing `gitbackup`
 
 Binary releases are available from the [Releases](https://github.com/amitsaha/gitbackup/releases/) page. Please download the binary corresponding to your OS
@@ -546,3 +530,15 @@ $ go build
 ```
 
 The built binary will be ``gitbackup``.
+
+# Commercial Support and hosted service
+
+[Common Loop Works Pty Ltd](https://commonloopworks.com), a software development, machine learning and cloud advisory company, founded by 
+[Amit Saha](https://www.linkedin.com/in/amitsaha0) supports commercial development and support of `gitbackup`.
+Contact us for any custom on-prem or cloud deployment, new feature requests or expedite any bug fixes.
+
+You may also be interested in [sourcekeeping.com](https://sourcekeeping.com), a hosted git backup service by the same company that aims to give back 
+control to you over your backups and takes the pain away from managing your own backup schedule. Of course, with the promise of taking the pain
+away, I also ask you to trust me, **we will try to minimize how much you have to trust us**! 
+
+It's in early development stages, so, if things work great, and if not, let us (me) know!
