@@ -537,8 +537,8 @@ The built binary will be ``gitbackup``.
 [Amit Saha](https://www.linkedin.com/in/amitsaha0) supports commercial development and support of `gitbackup`.
 Contact us for any custom on-prem or cloud deployment, new feature requests or expedite any bug fixes.
 
-You may also be interested in [sourcekeeping.com](https://sourcekeeping.com), a hosted git backup service by the same company that aims to give back 
-control to you over your backups and takes the pain away from managing your own backup schedule. Of course, with the promise of taking the pain
-away, I also ask you to trust me, **we will try to minimize how much you have to trust us**! 
+You may also be interested in [sourcekeeping.com](https://sourcekeeping.com), a hosted git backup service, written from ground up, by the same company/person 
+that aims to give back control to you over your backups and takes the pain away from managing your own backup schedule. Of course, with the promise of 
+taking the pain away, I also ask you to trust me, **we will try to minimize how much you have to trust us**! 
 
 It's in early development stages, so, if things work great, and if not, let us (me) know!
