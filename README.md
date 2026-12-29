@@ -2,6 +2,12 @@
 
 [![.github/workflows/ci.yml](https://github.com/amitsaha/gitbackup/actions/workflows/ci.yml/badge.svg)](https://github.com/amitsaha/gitbackup/actions/workflows/ci.yml)
 
+`gitbackup` began its life to showcase few features of the Go programing language - as a practical tool to build while a person wanting to learn Go as part of my Linux Journal
+article. That was in 2018. The project has found its user base.
+
+> _If you are following along my [Linux Journal article](https://www.linuxjournal.com/content/back-github-and-gitlab-repositories-using-golang) (published in 2018), please obtain the version of the 
+source tagged with [lj-0.1](https://github.com/amitsaha/gitbackup/releases/tag/lj-0.1)_.
+
 ``gitbackup`` is a tool to backup your git repositories from GitHub (including GitHub enterprise),
 GitLab (including custom GitLab installations), Bitbucket, or Forgejo.
 
@@ -10,9 +16,7 @@ GitLab (including custom GitLab installations), Bitbucket, or Forgejo.
 - The first and original operating mode is to create clones of only your git repository. This is supported for GitHub, Gitlab, Bitbucket, and Forgejo.
 - The second operating mode is only available for GitHub where you can create a user migration (including orgs) which you get back as a .tar.gz
   file containing all the artefacts that GitHub supports via their Migration API.
-  
-_If you are following along my [Linux Journal article](https://www.linuxjournal.com/content/back-github-and-gitlab-repositories-using-golang) (published in 2018), please obtain the version of the 
-source tagged with [lj-0.1](https://github.com/amitsaha/gitbackup/releases/tag/lj-0.1)_.
+
 
 See [Commercial Support and hosted service](#commercial-support-and-hosted-service) if you are looking for support deploying gitbackup or using a hosted service.
 
