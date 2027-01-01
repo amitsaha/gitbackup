@@ -12,7 +12,7 @@ require (
 	github.com/spf13/afero v1.14.0
 	github.com/xanzy/go-gitlab v0.115.0
 	golang.org/x/oauth2 v0.38.0
-	golang.org/x/text v0.37.0 // indirect
+	golang.org/x/text v0.39.0 // indirect
 )
 
 require (
